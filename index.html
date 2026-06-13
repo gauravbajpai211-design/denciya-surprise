@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Denciya ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#050816;
+color:white;
+}
+
+.stars{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+}
+
+.star{
+position:absolute;
+color:white;
+animation:twinkle 3s infinite;
+}
+
+@keyframes twinkle{
+50%{
+opacity:.3;
+transform:scale(.7);
+}
+}
+
+.card{
+position:relative;
+z-index:2;
+width:90%;
+max-width:650px;
+padding:40px;
+border-radius:30px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(15px);
+text-align:center;
+box-shadow:0 0 40px rgba(255,255,255,.1);
+animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+50%{
+transform:translateY(-12px);
+}
+}
+
+.orb{
+width:120px;
+height:120px;
+margin:0 auto 25px;
+border-radius:50%;
+background:linear-gradient(45deg,#ffd700,#fff,#ffd700);
+animation:orbGlow 2s infinite alternate,
+orbFloat 4s ease-in-out infinite;
+}
+
+@keyframes orbFloat{
+50%{
+transform:translateY(-10px);
+}
+}
+
+@keyframes orbGlow{
+from{
+box-shadow:0 0 20px gold;
+}
+to{
+box-shadow:
+0 0 40px gold,
+0 0 80px gold,
+0 0 120px gold;
+}
+}
+
+#typing{
+font-size:22px;
+min-height:80px;
+line-height:1.7;
+}
+
+.hidden{
+display:none;
+}
+
+.name{
+font-size:56px;
+font-weight:700;
+margin:20px 0;
+background:linear-gradient(90deg,#ffd700,#fff,#ffd700);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:nameGlow 2s infinite alternate;
+}
+
+@keyframes nameGlow{
+from{
+filter:drop-shadow(0 0 10px gold);
+}
+to{
+filter:drop-shadow(0 0 25px gold);
+}
+}
+
+.message{
+font-size:20px;
+line-height:1.9;
+}
+
+.meter{
+width:100%;
+height:22px;
+margin-top:25px;
+background:rgba(255,255,255,.15);
+border-radius:50px;
+overflow:hidden;
+}
+
+.fill{
+height:100%;
+width:0;
+background:linear-gradient(90deg,#22c55e,#4ade80);
+animation:fillMeter 4s forwards;
+}
+
+@keyframes fillMeter{
+to{
+width:100%;
+}
+}
+
+.confidence{
+margin-top:15px;
+font-size:20px;
+font-weight:bold;
+color:#4ade80;
+}
+
+.heart{
+position:absolute;
+font-size:25px;
+animation:rise 8s linear infinite;
+}
+
+@keyframes rise{
+from{
+transform:translateY(100vh);
+opacity:0;
+}
+to{
+transform:translateY(-120vh);
+opacity:1;
+}
+}
+
+.footer{
+margin-top:25px;
+font-size:18px;
+color:#ddd;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars">
+<div class="star" style="top:10%;left:15%">✨</div>
+<div class="star" style="top:30%;left:80%">⭐</div>
+<div class="star" style="top:70%;left:20%">✨</div>
+<div class="star" style="top:85%;left:70%">⭐</div>
+<div class="star" style="top:50%;left:50%">✨</div>
+</div>
+
+<div class="heart" style="left:10%">❤️</div>
+<div class="heart" style="left:35%;animation-delay:2s">❤️</div>
+<div class="heart" style="left:65%;animation-delay:4s">❤️</div>
+<div class="heart" style="left:85%;animation-delay:6s">❤️</div>
+
+<div class="card">
+
+<div id="typing"></div>
+
+<div id="content" class="hidden">
+
+<div class="orb"></div>
+
+<div class="name">
+Denciya
+</div>
+
+<div class="message">
+
+☀️ Good Morning
+
+<br><br>
+
+Before your busy day starts...
+
+<br><br>
+
+The world will ask for your attention today.
+
+Your inbox will.
+
+Your tasks will.
+
+Your meeting will.
+
+<br><br>
+
+So before all of that...
+
+This moment is just for you.
+
+<br><br>
+
+You don't need luck today.
+
+<br><br>
+
+You have preparation.
+
+You have capability.
+
+You have experience.
+
+</div>
+
+<div class="meter">
+<div class="fill"></div>
+</div>
+
+<div class="confidence">
+🎯 Meeting Confidence: 100%
+</div>
+
+<div class="footer">
+
+<br>
+
+Walk into your meeting confidently.
+
+You've got this.
+
+<br><br>
+
+Have an amazing day ahead ✨
+
+<br><br>
+
+❤️ Someone wanted your day to begin with a smile.
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const text =
+"A private message has arrived for Denciya...";
+
+let i = 0;
+
+function typeWriter(){
+
+if(i < text.length){
+document.getElementById("typing").innerHTML += text.charAt(i);
+i++;
+setTimeout(typeWriter,60);
+}
+else{
+setTimeout(()=>{
+document.getElementById("typing").style.display="none";
+document.getElementById("content").classList.remove("hidden");
+},1500);
+}
+
+}
+
+typeWriter();
+
+</script>
+
+</body>
+</html>
